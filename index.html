@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cat on Hill</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            overflow: hidden;
+            background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 50%, #90EE90 50%, #7CB342 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: Arial, sans-serif;
+        }
+
+        .scene {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        .sun {
+            position: absolute;
+            top: 10%;
+            right: 15%;
+            width: 80px;
+            height: 80px;
+            background: #FFD700;
+            border-radius: 50%;
+            box-shadow: 0 0 40px #FFA500;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .clouds {
+            position: absolute;
+            top: 15%;
+            width: 100%;
+        }
+
+        .cloud {
+            position: absolute;
+            background: white;
+            opacity: 0.8;
+            border-radius: 100px;
+            animation: float 20s linear infinite;
+        }
+
+        .cloud:nth-child(1) {
+            width: 100px;
+            height: 40px;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .cloud:nth-child(2) {
+            width: 80px;
+            height: 35px;
+            left: 70%;
+            animation-delay: -10s;
+        }
+
+        .cloud:before, .cloud:after {
+            content: '';
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .cloud:before {
+            width: 50px;
+            height: 50px;
+            top: -25px;
+            left: 10px;
+        }
+
+        .cloud:after {
+            width: 60px;
+            height: 60px;
+            top: -30px;
+            right: 10px;
+        }
+
+        @keyframes float {
+            from { transform: translateX(-100px); }
+            to { transform: translateX(calc(100vw + 100px)); }
+        }
+
+        .hill {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 600px;
+            height: 300px;
+            background: linear-gradient(to bottom, #8BC34A, #689F38);
+            border-radius: 50% 50% 0 0;
+            box-shadow: inset 0 -20px 40px rgba(0,0,0,0.1);
+        }
+
+        .grass {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 20px;
+        }
+
+        .grass-blade {
+            position: absolute;
+            bottom: 0;
+            width: 3px;
+            height: 15px;
+            background: #7CB342;
+            border-radius: 50% 50% 0 0;
+        }
+
+        .cat {
+            position: absolute;
+            bottom: 180px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: sway 2s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: translateX(-50%) rotate(-2deg); }
+            50% { transform: translateX(-50%) rotate(2deg); }
+        }
+
+        .cat-body {
+            position: relative;
+            width: 80px;
+            height: 60px;
+            background: #FF6B35;
+            border-radius: 40% 40% 30% 30%;
+        }
+
+        .cat-head {
+            position: absolute;
+            top: -35px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 55px;
+            background: #FF6B35;
+            border-radius: 50% 50% 45% 45%;
+        }
+
+        .cat-ear {
+            position: absolute;
+            top: -5px;
+            width: 0;
+            height: 0;
+            border-left: 12px solid transparent;
+            border-right: 12px solid transparent;
+            border-bottom: 20px solid #FF6B35;
+        }
+
+        .cat-ear.left {
+            left: 5px;
+            transform: rotate(-15deg);
+        }
+
+        .cat-ear.right {
+            right: 5px;
+            transform: rotate(15deg);
+        }
+
+        .cat-ear-inner {
+            position: absolute;
+            top: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-bottom: 10px solid #FFB6A3;
+        }
+
+        .cat-eye {
+            position: absolute;
+            top: 20px;
+            width: 8px;
+            height: 12px;
+            background: #2E7D32;
+            border-radius: 50%;
+            animation: blink 4s infinite;
+        }
+
+        .cat-eye.left { left: 15px; }
+        .cat-eye.right { right: 15px; }
+
+        @keyframes blink {
+            0%, 96%, 100% { height: 12px; }
+            98% { height: 2px; }
+        }
+
+        .cat-pupil {
+            position: absolute;
+            top: 3px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 8px;
+            background: black;
+            border-radius: 50%;
+        }
+
+        .cat-nose {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 6px;
+            background: #FF4444;
+            border-radius: 50% 50% 50% 50%;
+        }
+
+        .cat-whiskers {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+        }
+
+        .whisker {
+            position: absolute;
+            height: 1px;
+            background: #333;
+        }
+
+        .whisker.left1 { left: -25px; top: -5px; width: 25px; transform: rotate(-10deg); }
+        .whisker.left2 { left: -25px; top: 0; width: 25px; }
+        .whisker.left3 { left: -25px; top: 5px; width: 25px; transform: rotate(10deg); }
+        .whisker.right1 { right: -25px; top: -5px; width: 25px; transform: rotate(10deg); }
+        .whisker.right2 { right: -25px; top: 0; width: 25px; }
+        .whisker.right3 { right: -25px; top: 5px; width: 25px; transform: rotate(-10deg); }
+
+        .cat-tail {
+            position: absolute;
+            bottom: 15px;
+            right: -25px;
+            width: 40px;
+            height: 12px;
+            background: #FF6B35;
+            border-radius: 0 50% 50% 50%;
+            transform-origin: left center;
+            animation: tailWag 1.5s ease-in-out infinite;
+        }
+
+        @keyframes tailWag {
+            0%, 100% { transform: rotate(10deg); }
+            50% { transform: rotate(-20deg); }
+        }
+
+        .cat-legs {
+            position: absolute;
+            bottom: -15px;
+            width: 100%;
+        }
+
+        .cat-leg {
+            position: absolute;
+            width: 12px;
+            height: 18px;
+            background: #FF6B35;
+            border-radius: 0 0 6px 6px;
+        }
+
+        .cat-leg.front-left { left: 15px; }
+        .cat-leg.front-right { left: 35px; }
+        .cat-leg.back-left { right: 35px; }
+        .cat-leg.back-right { right: 15px; }
+
+        .flowers {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+        }
+
+        .flower {
+            position: absolute;
+            bottom: 0;
+        }
+
+        .flower-stem {
+            width: 2px;
+            height: 30px;
+            background: #558B2F;
+            margin: 0 auto;
+        }
+
+        .flower-petals {
+            position: relative;
+            width: 20px;
+            height: 20px;
+            margin: 0 auto;
+        }
+
+        .petal {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #E91E63;
+            border-radius: 50%;
+        }
+
+        .petal:nth-child(1) { top: 0; left: 6px; }
+        .petal:nth-child(2) { bottom: 0; left: 6px; }
+        .petal:nth-child(3) { left: 0; top: 6px; }
+        .petal:nth-child(4) { right: 0; top: 6px; }
+
+        .flower-center {
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            width: 8px;
+            height: 8px;
+            background: #FFC107;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+    <div class="scene">
+        <div class="sun"></div>
+
+        <div class="clouds">
+            <div class="cloud"></div>
+            <div class="cloud"></div>
+        </div>
+
+        <div class="hill">
+            <div class="grass" id="grass"></div>
+
+            <div class="flowers">
+                <div class="flower" style="left: 15%; bottom: 100px;">
+                    <div class="flower-petals">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="flower-stem"></div>
+                </div>
+                <div class="flower" style="left: 75%; bottom: 120px;">
+                    <div class="flower-petals">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="flower-stem"></div>
+                </div>
+                <div class="flower" style="left: 25%; bottom: 50px;">
+                    <div class="flower-petals">
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="petal"></div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="flower-stem"></div>
+                </div>
+            </div>
+
+            <div class="cat">
+                <div class="cat-body">
+                    <div class="cat-head">
+                        <div class="cat-ear left">
+                            <div class="cat-ear-inner"></div>
+                        </div>
+                        <div class="cat-ear right">
+                            <div class="cat-ear-inner"></div>
+                        </div>
+                        <div class="cat-eye left">
+                            <div class="cat-pupil"></div>
+                        </div>
+                        <div class="cat-eye right">
+                            <div class="cat-pupil"></div>
+                        </div>
+                        <div class="cat-nose"></div>
+                        <div class="cat-whiskers">
+                            <div class="whisker left1"></div>
+                            <div class="whisker left2"></div>
+                            <div class="whisker left3"></div>
+                            <div class="whisker right1"></div>
+                            <div class="whisker right2"></div>
+                            <div class="whisker right3"></div>
+                        </div>
+                    </div>
+                    <div class="cat-tail"></div>
+                    <div class="cat-legs">
+                        <div class="cat-leg front-left"></div>
+                        <div class="cat-leg front-right"></div>
+                        <div class="cat-leg back-left"></div>
+                        <div class="cat-leg back-right"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add grass blades
+        const grass = document.getElementById('grass');
+        for (let i = 0; i < 50; i++) {
+            const blade = document.createElement('div');
+            blade.className = 'grass-blade';
+            blade.style.left = Math.random() * 100 + '%';
+            blade.style.height = (10 + Math.random() * 10) + 'px';
+            grass.appendChild(blade);
+        }
+    </script>
+</body>
+</html>
